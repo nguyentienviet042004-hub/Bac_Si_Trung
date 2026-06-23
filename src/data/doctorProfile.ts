@@ -15,26 +15,28 @@ export interface DoctorProfile {
 }
 
 export const doctorProfile: DoctorProfile = {
-  fullName: "[Họ và tên bác sĩ]",
-  degree: "[Học vị]",
-  hospitalTitle: "[Chức danh tại bệnh viện]",
-  specialty: "Cơ Xương Khớp",
-  hospital: "[Tên bệnh viện]",
+  fullName: "BS. Đàm Quang Trung",
+  degree: "MMed (Thạc sĩ Y khoa)",
+  hospitalTitle: "Chuyên khoa Điều trị Đau & Gây tê",
+  specialty: "Điều trị Đau & Gây tê",
+  hospital: "Bệnh viện Bưu điện Trung ương",
   experience: "15+ năm kinh nghiệm lâm sàng",
   languages: ["Tiếng Việt", "Tiếng Anh"],
   focusAreas: [
-    "Thăm khám & Điều trị thoái hóa khớp gối, khớp háng",
-    "Kiểm soát cơn đau cột sống cổ, cột sống thắt lưng",
-    "Chẩn đoán & Điều trị bảo tồn thoát vị đĩa đệm",
-    "Tư vấn phục hồi chức năng & Vận động chủ động"
+    "Từ trường xuyên sọ (TMS) — điều trị đau mạn tính không xâm lấn",
+    "Đau cổ vai gáy — chẩn đoán & can thiệp tối thiểu",
+    "Đau dây thần kinh — điều trị đau thần kinh ngoại biên",
+    "Đau xương cụt — tiêm corticoid & phong bế thần kinh",
+    "Đau sau Zona thần kinh — phác đồ đa mô thức",
+    "Phong bế thần kinh & Gây tê dưới hướng dẫn siêu âm"
   ],
   shortIntroduction:
-    "Bác sĩ Trung tập trung thăm khám và điều trị các bệnh lý Cơ Xương Khớp, đồng thời đồng hành cùng người bệnh trong quá trình kiểm soát cơn đau, phục hồi vận động và duy trì chất lượng cuộc sống.",
+    "Bác sĩ Trung là chuyên gia trong lĩnh vực Điều trị Đau & Gây tê, tốt nghiệp Global Online Pain Fellowship tại Đại học Minnesota (Hoa Kỳ) và sở hữu chứng chỉ đào tạo TMS chuyên sâu. Bác sĩ đồng hành cùng người bệnh trong kiểm soát cơn đau và phục hồi chức năng vận động.",
   fullIntroduction: [
-    "Với sự tận tâm trong thực hành y khoa, Bác sĩ Trung luôn chú trọng việc lắng nghe để thấu hiểu sâu sắc từng biểu hiện đau đớn và khó khăn trong vận động của người bệnh. Từ đó, bác sĩ đưa ra những phác đồ điều trị cá nhân hóa tối ưu nhất.",
-    "Hành trình chuyên môn của bác sĩ gắn liền với cam kết không ngừng cập nhật các phương pháp y khoa tiên tiến, đồng thời đề cao tính nhân văn và sự gần gũi trong tiếp xúc lâm sàng, mang lại cảm giác an tâm và tin cậy tuyệt đối cho người bệnh."
+    "Tốt nghiệp chuyên ngành Y khoa, bác sĩ Đàm Quang Trung đã hoàn thành chương trình Global Online Pain Fellowship kéo dài 12 tháng tại Đại học Minnesota (Hoa Kỳ), được cấp chứng nhận bởi Khoa Gây mê — một trong những trung tâm đào tạo gây tê hàng đầu thế giới.",
+    "Bác sĩ cũng tốt nghiệp khóa đào tạo chuyên sâu về Điều trị bằng Từ trường Xuyên sọ (TMS) tại Đại học Y Dược Thành phố Hồ Chí Minh (520 tiết học, 2025), trang bị nền tảng vững chắc trong phương pháp điều trị đau không xâm lấn tiên tiến nhất."
   ],
-  quote: "Điều trị không chỉ nhằm giảm đau, mà còn giúp người bệnh duy trì khả năng vận động lâu dài.",
+  quote: "Tận tâm trong điều trị — Xuất sắc trong chuyên môn.",
   portraitImage: "/images/doctor/doctor-portrait.jpg",
   workingImage: "/images/doctor/doctor-working.jpg"
 };

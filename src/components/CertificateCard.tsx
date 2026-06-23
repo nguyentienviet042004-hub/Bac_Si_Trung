@@ -26,11 +26,11 @@ export function CertificateCard({ cert, onClick }: CertificateCardProps) {
       aria-label={`Xem chi tiết ${displayTitle}`}
     >
       {/* Certificate Frame wrapper */}
-      <div className="bg-white flex items-center justify-center p-6 aspect-video select-none border-b border-border">
+      <div className="bg-white flex items-center justify-center p-6 aspect-[4/5] select-none border-b border-border">
         <img
           src={cert.image}
           alt={cert.alt}
-          className="max-h-[140px] max-w-full object-contain transition-transform duration-500 group-hover:scale-103"
+          className="max-h-[260px] max-w-full object-contain transition-transform duration-500 group-hover:scale-103"
           loading="lazy"
         />
       </div>

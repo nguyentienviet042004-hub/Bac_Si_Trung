@@ -62,7 +62,7 @@ export function Header({ activeSection, onMobileMenuOpen }: HeaderProps) {
 
         {/* Desktop Menu */}
         <nav className="hidden lg:flex items-center gap-8">
-          
+
           {/* Menu item: Giới thiệu */}
           <a
             href="#home"
@@ -73,18 +73,6 @@ export function Header({ activeSection, onMobileMenuOpen }: HeaderProps) {
             }`}
           >
             Giới thiệu
-          </a>
-
-          {/* Menu item: Hành trình */}
-          <a
-            href="#career-story"
-            className={`text-sm font-medium tracking-wide transition-colors ${
-              isGroupActive(["career-story"])
-                ? "text-primary-blue font-semibold"
-                : "text-text-secondary hover:text-medical-blue"
-            }`}
-          >
-            Hành trình
           </a>
 
           {/* Dropdown Menu item: Chuyên môn */}
@@ -153,6 +141,30 @@ export function Header({ activeSection, onMobileMenuOpen }: HeaderProps) {
             }`}
           >
             Hoạt động
+          </a>
+
+          {/* Menu item: Hình ảnh */}
+          <a
+            href="#gallery"
+            className={`text-sm font-medium tracking-wide transition-colors ${
+              isGroupActive(["gallery"])
+                ? "text-primary-blue font-semibold"
+                : "text-text-secondary hover:text-medical-blue"
+            }`}
+          >
+            Hình ảnh
+          </a>
+
+          {/* Menu item: Hành trình */}
+          <a
+            href="#journey"
+            className={`text-sm font-medium tracking-wide transition-colors ${
+              isGroupActive(["journey"])
+                ? "text-primary-blue font-semibold"
+                : "text-text-secondary hover:text-medical-blue"
+            }`}
+          >
+            Hành trình
           </a>
 
           {/* Menu item: Kiến thức */}

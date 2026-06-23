@@ -29,7 +29,7 @@
   --color-border: var(--border);
   --color-success-teal: var(--success-teal);
 
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Inter", sans-serif;
 }
 
@@ -46,6 +46,10 @@ body {
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif {
+  font-weight: 700;
 }
 
 /* Base custom classes to match Medical Documentary design style */

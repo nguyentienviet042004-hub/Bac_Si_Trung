@@ -32,9 +32,9 @@ export function MobileMenu({ isOpen, onClose, activeSection }: MobileMenuProps) 
   const links = [
     { id: "home", label: "Giới thiệu chung" },
     { id: "doctor-profile", label: "Thông tin bác sĩ" },
-    { id: "career-story", label: "Hành trình nghề nghiệp" },
     { id: "certificates", label: "Chứng nhận chuyên môn" },
     { id: "events", label: "Hội nghị & Hội thảo" },
+    { id: "gallery", label: "Hình ảnh hoạt động" },
     { id: "pain-points", label: "Vấn đề thường gặp" },
     { id: "philosophy", label: "Triết lý điều trị" },
     { id: "journey", label: "Hành trình thăm khám" },

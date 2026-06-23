@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS. Đàm Quang Trung | Chuyên khoa Điều trị Đau & Gây tê</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #60A5FA;
+            --primary-lighter: #93C5FD;
+            --primary-dark: #1D4ED8;
+            --primary-deeper: #1E3A8A;
+            --accent: #DBEAFE;
+            --accent-soft: #EFF6FF;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(37,99,235,0.12);
+            --shadow-hover: 0 12px 48px rgba(37,99,235,0.20);
+            --radius: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+        nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.06); }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .nav-brand span { color: var(--primary-light); }
+
+        .nav-right { display: flex; align-items: center; gap: 28px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: var(--primary);
+            color: var(--white) !important;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.3); }
+        .nav-btn::after { display: none !important; }
+        .nav-btn.btn-pulse {
+            animation: pulseBtnNav 2s ease-in-out infinite;
+            position: relative;
+        }
+        .nav-btn.btn-pulse:hover { animation: none; }
+        @keyframes pulseBtnNav {
+            0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37,99,235,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #1E3A8A 0%, #2563EB 60%, #3B82F6 100%);
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .hero-left {
+            flex: 0 0 55%;
+            max-width: 55%;
+        }
+        .hero-right {
+            flex: 0 0 calc(45% - 60px);
+            max-width: calc(45% - 60px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            aspect-ratio: 4/5;
+            position: relative;
+        }
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+        .hero-right::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.05);
+            pointer-events: none;
+        }
+        @keyframes heroZoom {
+            0% { transform: scale(1.05); }
+            100% { transform: scale(1.15); }
+        }
+        @media (max-width: 991px) {
+            .hero-right { display: none; }
+            .hero-inner { display: block; }
+            .hero-left { flex: none; max-width: 100%; }
+        }
+        .hero-left {
+            max-width: 620px;
+            padding: 100px 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            color: var(--white);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.12);
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            letter-spacing: -2px;
+        }
+        .hero h1 .name-highlight {
+            background: linear-gradient(135deg, #93C5FD, #EFF6FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 8px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        .hero-highlight {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-pulse {
+            animation: pulseBtn 2s ease-in-out infinite;
+        }
+        .btn-pulse:hover { animation: none; }
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-dark);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+        .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 44px;
+            flex-wrap: wrap;
+        }
+        .hero-stats div { text-align: left; }
+        .hero-stats strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .hero-stats span {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 400;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            animation: bounceDown 2s infinite;
+        }
+        .scroll-indicator .mouse {
+            width: 20px;
+            height: 32px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            position: relative;
+        }
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 7px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 2px;
+            animation: scrollWheel 2s infinite;
+        }
+        @keyframes scrollWheel {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 0; position: relative; }
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            padding: 4px 16px;
+            background: var(--accent);
+            border-radius: 50px;
+        }
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-bottom: 56px;
+            line-height: 1.8;
+        }
+        .text-center { text-align: center; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        /* ===== FLOATING SHAPES ===== */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .shape-1 {
+            width: 400px; height: 400px;
+            background: var(--primary-light);
+            top: -100px; right: -100px;
+            opacity: 0.06;
+        }
+        .shape-2 {
+            width: 300px; height: 300px;
+            background: var(--primary);
+            bottom: -80px; left: -80px;
+            opacity: 0.05;
+        }
+
+        /* ===== ABOUT ===== */
+        #about { background: var(--accent-soft); overflow: hidden; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-image-wrapper {
+            position: relative;
+        }
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            opacity: 0.08;
+        }
+        .about-image {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: block;
+            position: relative;
+        }
+        .about-content h3 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+        .about-certs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .about-certs span {
+            background: var(--white);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary);
+            border: 1px solid rgba(21,101,192,0.12);
+            transition: var(--transition);
+        }
+        .about-certs span:hover { background: var(--accent); border-color: var(--primary-light); }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon { background: var(--primary); }
+        .service-card:hover .service-icon { color: var(--white); }
+        .service-card h4 { font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+
+        /* ===== GALLERY ===== */
+        #gallery { background: var(--accent-soft); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-hover); z-index: 2; }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13,71,161,0.75), transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 18px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.88rem;
+        }
+
+        /* ===== CERTIFICATES ===== */
+        #certificates { background: var(--accent-soft); }
+        .certs-carousel {
+            position: relative;
+            margin-top: 40px;
+        }
+        .certs-track {
+            display: flex;
+            gap: 24px;
+            overflow: hidden;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 4px 0;
+        }
+        .certs-track::-webkit-scrollbar { display: none; }
+        .cert-card {
+            flex: 0 0 calc((100% - 48px) / 3);
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .cert-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .cert-card .img-wrap {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            background: var(--accent-soft);
+        }
+        .cert-card .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .cert-card:hover .img-wrap img { transform: scale(1.06); }
+        .cert-card-body { padding: 20px 22px 22px; }
+        .cert-card-body h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+        .cert-card-body .org {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+            display: block;
+        }
+        .cert-card-body .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-light);
+            background: var(--accent-soft);
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+        .cert-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 300;
+            line-height: 1;
+        }
+        .cert-arrow:hover {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 28px rgba(37,99,235,0.3);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .cert-arrow-left { left: -44px; }
+        .cert-arrow-right { right: -44px; }
+        .cert-arrow:disabled {
+            opacity: 0.25;
+            cursor: default;
+            transform: translateY(-50%) scale(0.95);
+        }
+        .cert-arrow:disabled:hover {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transform: translateY(-50%) scale(0.95);
+        }
+        .cert-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+        }
+        .cert-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary-lighter);
+            opacity: 0.35;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .cert-dots span.active {
+            width: 26px;
+            border-radius: 4px;
+            background: var(--primary);
+            opacity: 1;
+        }
+        .cert-dots span:hover { opacity: 0.6; }
+
+        /* ===== TEACHING ===== */
+        #teaching { background: var(--accent-soft); }
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .teaching-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .teaching-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .teaching-card .img-wrap {
+            height: 220px;
+            overflow: hidden;
+            background: var(--accent-soft);
+        }
+        .teaching-card .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .teaching-card:hover .img-wrap img { transform: scale(1.06); }
+        .teaching-card-body { padding: 24px; }
+        .teaching-card-body h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .teaching-card-body p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+
+        /* ===== TESTIMONIALS ===== */
+        #testimonials {
+            background: linear-gradient(160deg, var(--primary-deeper) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+        #testimonials .section-title { color: var(--white); }
+        #testimonials .section-desc { color: rgba(255,255,255,0.7); margin-left: auto; margin-right: auto; }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: var(--transition);
+        }
+        .testimonial-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-4px); }
+        .testimonial-card .quote {
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.15);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .testimonial-card p { color: rgba(255,255,255,0.8); font-size: 0.95rem; font-style: italic; }
+        .testimonial-card .author {
+            margin-top: 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-lighter);
+        }
+
+        /* ===== CONTACT ===== */
+        #contact {
+            background: var(--accent-soft);
+            overflow: hidden;
+            position: relative;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 50px;
+            align-items: start;
+            margin-top: 40px;
+        }
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .contact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .contact-card .icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+        .contact-card:hover .icon { background: var(--primary); }
+        .contact-card h4 { font-size: 0.9rem; margin-bottom: 2px; font-weight: 700; }
+        .contact-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.4; }
+
+        .booking-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 10px;
+            margin-top: 4px;
+        }
+        .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.3); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-deeper);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.85rem;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 92%;
+            max-height: 90%;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 28px;
+            right: 36px;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+        .lightbox-close:hover { background: rgba(255,255,255,0.15); transform: rotate(90deg); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-right .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                padding: 24px;
+                gap: 18px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            }
+            .nav-right .nav-links.active { display: flex; }
+            .nav-toggle { display: flex; }
+
+            .hero { min-height: auto; padding: 100px 0 0; }
+            .hero-left {
+                max-width: 100%;
+                text-align: center;
+                padding: 60px 24px 40px;
+            }
+
+            .hero h1 {
+            font-size: 2rem;
+        }
+        .hero-sub { font-size: 1rem; }
+            .hero-stats { gap: 24px; justify-content: center; }
+            .hero-stats strong { font-size: 1.5rem; }
+            .hero-buttons { justify-content: center; }
+            .scroll-indicator { left: 50%; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .section-title { font-size: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+
+            .cert-card { flex: 0 0 calc((100% - 24px) / 2); }
+            .cert-card .img-wrap { height: 260px; }
+            .teaching-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+            .form-row { grid-template-columns: 1fr; }
+            section { padding: 64px 0; }
+
+            .nav-right .nav-btn { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .cert-card { flex: 0 0 calc(100% - 32px); }
+            .cert-card .img-wrap { height: 280px; }
+            .cert-arrow { width: 34px; height: 34px; font-size: 1.2rem; }
+            .cert-arrow-left { left: -38px; }
+            .cert-arrow-right { right: -38px; }
+            .cert-dots { margin-top: 20px; }
+            .cert-dots span.active { width: 20px; }
+            .hero-left { padding: 40px 20px 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+            .section-title { font-size: 1.5rem; }
+            .contact-info-grid { grid-template-columns: 1fr; }
+            .booking-form { padding: 24px 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">BS. <span>Đàm Quang Trung</span></a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">Giới thiệu</a></li>
+                    <li><a href="#services">Chuyên môn</a></li>
+                    <li><a href="#gallery">Hình ảnh</a></li>
+                    <li><a href="#certificates">Chứng chỉ</a></li>
+                    <li><a href="#teaching">Giảng dạy</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+                <a href="#contact" class="nav-btn nav-btn-desktop btn-pulse">Đặt lịch ngay</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-left">
+                    <div class="particles" id="particles"></div>
+                    <div class="hero-badge reveal visible">Chuyên khoa Điều trị Đau & Gây tê</div>
+                    <h1 class="reveal visible reveal-delay-1">
+                        BS. Đàm Quang <span class="name-highlight">Trung</span>
+                    </h1>
+                    <p class="hero-sub reveal visible reveal-delay-2">Tận tâm trong điều trị — Xuất sắc trong chuyên môn</p>
+                    <p class="hero-highlight reveal visible reveal-delay-2">Hơn 5 năm kinh nghiệm trong lĩnh vực Điều trị đau và Gây tê tại Việt Nam & Hoa Kỳ</p>
+                    <div class="hero-buttons reveal visible reveal-delay-3">
+                        <a href="#contact" class="btn btn-primary btn-pulse">Đặt lịch hẹn</a>
+                        <a href="#about" class="btn btn-outline">Tìm hiểu thêm</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="reveal visible reveal-delay-3"><strong class="counter" data-target="5">0</strong><span>Năm kinh nghiệm</span></div>
+                        <div class="reveal visible reveal-delay-4"><strong class="counter" data-target="1000">0</strong><span>Ca điều trị</span></div>
+                        <div class="reveal visible reveal-delay-5"><strong class="counter" data-target="10">0</strong><span>Chuyên khoa</span></div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <img src="images/gallery2.jpg" alt="BS. Đàm Quang Trung">
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+                <span>CUỘN XUỐNG</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="shape shape-1"></div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal">
+                    <img src="images/Ảnh học tập tại Mỹ.jpg" alt="BS. Đàm Quang Trung" class="about-image" onerror="this.style.display='none'">
+                </div>
+                <div class="about-content reveal reveal-delay-1">
+                    <div class="section-label">Giới thiệu</div>
+                    <h3>Bác sĩ Đàm Quang Trung</h3>
+                    <p>Tốt nghiệp chuyên ngành Y khoa, bác sĩ Trung đã hoàn thành chương trình <strong>Global Online Pain Fellowship</strong> kéo dài 12 tháng tại <strong>Đại học Minnesota (Hoa Kỳ)</strong>, được cấp chứng nhận bởi Khoa Gây mê - một trong những trung tâm đào tạo gây tê hàng đầu thế giới.</p>
+                    <p>Bác sĩ cũng tốt nghiệp khóa đào tạo chuyên sâu về <strong>Điều trị bằng Từ trường Xuyên sọ (TMS)</strong> tại <strong>Đại học Y Dược Thành phố Hồ Chí Minh</strong> (520 tiết học, 2025), trang bị nền tảng vững chắc trong phương pháp điều trị đau không xâm lấn tiên tiến nhất.</p>
+                    <p>Hiện đang công tác tại <strong>Bệnh viện Bưu điện Trung ương</strong>, bác sĩ Trung ứng dụng các phác đồ điều trị quốc tế vào thực tiễn lâm sàng, mang đến giải pháp giảm đau hiệu quả cho hàng nghìn bệnh nhân.</p>
+                    <div class="about-certs">
+                        <span>Global Online Pain Fellowship — Đại học Minnesota</span>
+                        <span>Chứng chỉ TMS — Đại học Y Dược TP. HCM</span>
+                        <span>Chứng nhận Gây tê Hoa Kỳ</span>
+                        <span>Hội thảo Quốc tế chuyên ngành</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="shape shape-2"></div>
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label">Chuyên môn</div>
+                <h2 class="section-title">Lĩnh vực điều trị</h2>
+                <p class="section-desc mx-auto">Các phương pháp điều trị đau tiên tiến, an toàn và hiệu quả, dựa trên nền tảng y học chứng cứ.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">⚡</div>
+                    <h4>Từ trường xuyên sọ (TMS)</h4>
+                    <p>Kích thích từ trường xuyên sọ lặp lại — phương pháp không xâm lấn điều trị đau mạn tính và các rối loạn thần kinh.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">🩺</div>
+                    <h4>Đau cổ vai gáy</h4>
+                    <p>Chẩn đoán và điều trị hội chứng đau cổ vai gáy bằng các kỹ thuật can thiệp tối thiểu và phục hồi chức năng.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon">🧠</div>
+                    <h4>Đau dây thần kinh</h4>
+                    <p>Điều trị đau dây thần kinh chẩm, dây thần kinh bịt và các hội chứng đau thần kinh ngoại biên khác.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">🦴</div>
+                    <h4>Đau xương cụt</h4>
+                    <p>Can thiệp giảm đau vùng xương cụt bằng tiêm corticoid, phong bế thần kinh và vật lý trị liệu.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">🔥</div>
+                    <h4>Đau sau Zona thần kinh</h4>
+                    <p>Điều trị đau mạn tính sau Zona (kể cả trường hợp 5 năm) bằng phác đồ đa mô thức và can thiệp chuyên sâu.</p>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon">💉</div>
+                    <h4>Phong bế thần kinh & Gây tê</h4>
+                    <p>Các kỹ thuật gây tê vùng, phong bế thần kinh dưới hướng dẫn siêu âm để kiểm soát đau cấp và mạn tính.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label">Hình ảnh</div>
+                <h2 class="section-title">Hình ảnh hoạt động</h2>
+                <p class="section-desc mx-auto">Khoảnh khắc trong quá trình điều trị, hội chẩn và chăm sóc bệnh nhân tại phòng khám.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('images/gallery1.jpg')">
+                    <img src="images/gallery1.jpg" alt="Điều trị đau cổ vai gáy" loading="lazy">
+                    <div class="gallery-overlay"><span>Điều trị đau cổ vai gáy</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('images/gallery2.jpg')">
+                    <img src="images/gallery2.jpg" alt="Điều trị đau dây thần kinh chẩm" loading="lazy">
+                    <div class="gallery-overlay"><span>Điều trị đau dây thần kinh chẩm</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('images/gallery3.jpg')">
+                    <img src="images/gallery3.jpg" alt="Phòng khám" loading="lazy">
+                    <div class="gallery-overlay"><span>Phòng khám tại Bệnh viện Bưu điện TW</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('images/nerve-1.jpg')">
+                    <img src="images/nerve-1.jpg" alt="Điều trị dây thần kinh chẩm" loading="lazy">
+                    <div class="gallery-overlay"><span>Can thiệp đau dây thần kinh chẩm</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('images/coccyx-2.jpg')">
+                    <img src="images/coccyx-2.jpg" alt="Can thiệp xương cụt" loading="lazy">
+                    <div class="gallery-overlay"><span>Can thiệp giảm đau xương cụt</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('images/shoulder-1.jpg')">
+                    <img src="images/shoulder-1.jpg" alt="Đau Zona thần kinh vai" loading="lazy">
+                    <div class="gallery-overlay"><span>Điều trị đau Zona thần kinh vai</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('images/conf-1.jpg')">
+                    <img src="images/conf-1.jpg" alt="Hội thảo chuyên ngành" loading="lazy">
+                    <div class="gallery-overlay"><span>Hội thảo đào tạo quốc tế</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('images/conf-2.jpg')">
+                    <img src="images/conf-2.jpg" alt="Hội nghị đào tạo" loading="lazy">
+                    <div class="gallery-overlay"><span>Tham dự hội nghị đào tạo</span></div>
+                </div>
+                <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('images/conf-3.jpg')">
+                    <img src="images/conf-3.jpg" alt="Hội thảo trong nước" loading="lazy">
+                    <div class="gallery-overlay"><span>Hội thảo chuyên môn trong nước</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label">Chứng chỉ</div>
+                <h2 class="section-title">Giá trị chuyên môn</h2>
+                <p class="section-desc mx-auto">Chứng chỉ &amp; chứng nhận tham gia các khóa đào tạo, hội nghị chuyên ngành trong nước và quốc tế.</p>
+            </div>
+            <div class="certs-carousel">
+                <button class="cert-arrow cert-arrow-left" id="certPrev" aria-label="Previous">‹</button>
+                <div class="certs-track" id="certsTrack">
+                    <div class="cert-card" onclick="openLightbox('images/cert-tms.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-tms.jpg" alt="Chứng chỉ đào tạo TMS" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>Chứng chỉ Đào tạo TMS</h4>
+                            <span class="org">Đại học Y Dược TP. HCM</span>
+                            <span class="badge">520 tiết • 11/2025</span>
+                        </div>
+                    </div>
+                    <div class="cert-card" onclick="openLightbox('images/cert-usa.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-usa.jpg" alt="Chứng nhận Gây tê Hoa Kỳ" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>Chứng nhận Gây tê Hoa Kỳ</h4>
+                            <span class="org">University of Minnesota</span>
+                            <span class="badge">Fellowship • 03/2026</span>
+                        </div>
+                    </div>
+                    <div class="cert-card" onclick="openLightbox('images/cert-thailand.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-thailand.jpg" alt="Hội nghị Đau Thái Lan" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>Hội nghị Đau Quốc tế</h4>
+                            <span class="org">Bangkok, Thái Lan</span>
+                            <span class="badge">Chứng nhận 2024</span>
+                        </div>
+                    </div>
+                    <div class="cert-card" onclick="openLightbox('images/cert-neuro24.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-neuro24.jpg" alt="Hội nghị Phẫu thuật Thần kinh VN lần 24" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>PTTK Việt Nam lần thứ 24</h4>
+                            <span class="org">Hội nghị Phẫu thuật Thần kinh</span>
+                            <span class="badge">Chứng nhận tham gia</span>
+                        </div>
+                    </div>
+                    <div class="cert-card" onclick="openLightbox('images/cert-neuro23.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-neuro23.jpg" alt="Hội nghị Phẫu thuật Thần kinh VN lần 23" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>PTTK Việt Nam lần thứ 23</h4>
+                            <span class="org">Hội nghị Phẫu thuật Thần kinh</span>
+                            <span class="badge">Chứng nhận tham gia</span>
+                        </div>
+                    </div>
+                    <div class="cert-card" onclick="openLightbox('images/cert-neuro-young.jpg')">
+                        <div class="img-wrap">
+                            <img src="images/cert-neuro-young.jpg" alt="Hội nghị Phẫu thuật Thần kinh Trẻ &amp; Điều dưỡng TK Châu Á" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <div class="cert-card-body">
+                            <h4>PTTK Trẻ VN &amp; Điều dưỡng TK Châu Á</h4>
+                            <span class="org">Hội nghị quốc tế</span>
+                            <span class="badge">Chứng nhận tham gia</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="cert-arrow cert-arrow-right" id="certNext" aria-label="Next">›</button>
+                <div class="cert-dots" id="certDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching -->
+    <section id="teaching">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label">Giảng dạy</div>
+                <h2 class="section-title">Công tác giảng dạy</h2>
+                <p class="section-desc mx-auto">Chia sẻ kiến thức chuyên môn và đào tạo thế hệ bác sĩ trẻ trong lĩnh vực Điều trị đau.</p>
+            </div>
+            <div class="teaching-grid">
+                <div class="teaching-card reveal reveal-delay-1">
+                    <div class="img-wrap">
+                        <img src="images/teaching1.jpg" alt="Giảng dạy lâm sàng" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="teaching-card-body">
+                        <h4>Giảng dạy lâm sàng</h4>
+                        <p>Hướng dẫn thực hành điều trị đau cho học viên và bác sĩ nội trú tại bệnh viện.</p>
+                    </div>
+                </div>
+                <div class="teaching-card reveal reveal-delay-2">
+                    <div class="img-wrap">
+                        <img src="images/teaching-2.jpg" alt="Hội thảo chuyên môn" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="teaching-card-body">
+                        <h4>Hội thảo chuyên môn</h4>
+                        <p>Tham gia và báo cáo tại các hội thảo, hội nghị chuyên ngành trong và ngoài nước.</p>
+                    </div>
+                </div>
+                <div class="teaching-card reveal reveal-delay-3">
+                    <div class="img-wrap">
+                        <img src="images/teaching-3.jpg" alt="Đào tạo kỹ thuật" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="teaching-card-body">
+                        <h4>Đào tạo kỹ thuật can thiệp</h4>
+                        <p>Huấn luyện kỹ thuật phong bế thần kinh và can thiệp giảm đau dưới hướng dẫn hình ảnh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label" style="background: rgba(255,255,255,0.1); color: #90CAF9;">Chia sẻ</div>
+                <h2 class="section-title">Bệnh nhân nói về tôi</h2>
+                <p class="section-desc mx-auto">Những phản hồi từ bệnh nhân sau quá trình điều trị tại phòng khám.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="quote">"</div>
+                    <p>Tôi bị đau vùng cổ vai gáy nhiều năm. Sau khi được bác sĩ Trung điều trị, tình trạng đau giảm rõ rệt. Rất chuyên nghiệp và tận tình.</p>
+                    <div class="author">— Bệnh nhân N.T.H.</div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="quote">"</div>
+                    <p>Điều trị đau sau Zona thần kinh là một hành trình dài. Rất biết ơn bác sĩ vì đã giúp tôi vượt qua những cơn đau khủng khiếp.</p>
+                    <div class="author">— Bệnh nhân P.V.T.</div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-3">
+                    <div class="quote">"</div>
+                    <p>Phòng khám sạch sẽ, thiết bị hiện đại, bác sĩ tận tình và giải thích rất dễ hiểu. Tôi cảm thấy yên tâm khi điều trị tại đây.</p>
+                    <div class="author">— Bệnh nhân L.T.M.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-label">Liên hệ</div>
+                <h2 class="section-title">Đặt lịch khám</h2>
+                <p class="section-desc mx-auto">Điền thông tin bên dưới, chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-grid reveal">
+                    <div class="contact-card">
+                        <div class="icon">📍</div>
+                        <h4>Địa chỉ</h4>
+                        <p>Bệnh viện Bưu điện Trung ương</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">📞</div>
+                        <h4>Hotline</h4>
+                        <p>1900 xxx xxx</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">📧</div>
+                        <h4>Email</h4>
+                        <p>damquangtrung@email.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="icon">🕐</div>
+                        <h4>Giờ làm việc</h4>
+                        <p>Thứ 2 - Thứ 7: 7:00 - 17:00</p>
+                    </div>
+                </div>
+                <form class="booking-form reveal reveal-delay-1" id="bookingForm" onsubmit="return handleBooking(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Họ và tên *</label>
+                            <input type="text" id="fullname" name="fullname" required placeholder="Nhập họ tên của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Nhập số điện thoại">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Nhập email của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Ngày mong muốn *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Dịch vụ quan tâm</label>
+                        <select id="service" name="service">
+                            <option value="">Chọn dịch vụ...</option>
+                            <option value="TMS">Từ trường xuyên sọ (TMS)</option>
+                            <option value="co-vai-gay">Đau cổ vai gáy</option>
+                            <option value="day-than-kinh">Đau dây thần kinh</option>
+                            <option value="xuong-cut">Đau xương cụt</option>
+                            <option value="zona">Đau sau Zona thần kinh</option>
+                            <option value="phong-be">Phong bế thần kinh & Gây tê</option>
+                            <option value="khac">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="note">Ghi chú</label>
+                        <textarea id="note" name="note" rows="3" placeholder="Mô tả triệu chứng hoặc yêu cầu thêm..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Gửi yêu cầu đặt lịch</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 BS. Đàm Quang Trung — Chuyên khoa Điều trị Đau & Gây tê
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        // ===== PARTICLES =====
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.width = p.style.height = (2 + Math.random() * 5) + 'px';
+                p.style.animationDuration = (12 + Math.random() * 20) + 's';
+                p.style.animationDelay = (Math.random() * 15) + 's';
+                p.style.opacity = 0.2 + Math.random() * 0.4;
+                container.appendChild(p);
+            }
+        })();
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE NAV =====
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ===== LIGHTBOX =====
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const suffix = target >= 1000 ? '+' : '+';
+            let current = 0;
+            const increment = Math.ceil(target / 60);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = current + suffix;
+            }, 25);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // ===== BOOKING FORM =====
+        function handleBooking(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const orig = btn.textContent;
+            btn.textContent = 'Đang gửi...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Gửi thành công! ✅';
+                btn.style.background = '#059669';
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 3000);
+            }, 1200);
+            return false;
+        }
+
+        // ===== CERTIFICATE CAROUSEL =====
+        (function() {
+            const track = document.getElementById('certsTrack');
+            const prev = document.getElementById('certPrev');
+            const next = document.getElementById('certNext');
+            const dots = document.getElementById('certDots');
+            if (!track || !prev || !next) return;
+
+            const items = track.querySelectorAll('.cert-card');
+            const totalSlides = items.length;
+            let gap = 24;
+
+            function getItemsPerView() {
+                if (window.innerWidth <= 480) return 1;
+                if (window.innerWidth <= 768) return 2;
+                return 3;
+            }
+
+            function buildDots() {
+                if (!dots) return;
+                const perView = getItemsPerView();
+                const pages = Math.max(1, totalSlides - perView + 1);
+                dots.innerHTML = '';
+                for (let i = 0; i < pages; i++) {
+                    const span = document.createElement('span');
+                    span.addEventListener('click', function() {
+                        const item = items[0];
+                        if (!item) return;
+                        const itemW = item.offsetWidth + gap;
+                        track.scrollTo({ left: i * itemW, behavior: 'smooth' });
+                        setTimeout(update, 350);
+                    });
+                    dots.appendChild(span);
+                }
+            }
+
+            function update() {
+                const item = items[0];
+                if (!item) return;
+                const itemW = item.offsetWidth + gap;
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                prev.disabled = track.scrollLeft <= 2;
+                next.disabled = track.scrollLeft >= maxScroll - 2;
+                if (dots) {
+                    const perView = getItemsPerView();
+                    const pages = Math.max(1, totalSlides - perView + 1);
+                    const idx = Math.round(track.scrollLeft / itemW);
+                    const active = Math.min(idx, pages - 1);
+                    const all = dots.querySelectorAll('span');
+                    all.forEach((d, i) => d.classList.toggle('active', i === active));
+                }
+            }
+
+            function scrollBy(dir) {
+                const item = items[0];
+                if (!item) return;
+                const itemW = item.offsetWidth + gap;
+                const perView = getItemsPerView();
+                const pages = Math.max(1, totalSlides - perView + 1);
+                const currentIdx = Math.round(track.scrollLeft / itemW);
+                let targetIdx = dir > 0
+                    ? Math.min(currentIdx + 1, pages - 1)
+                    : Math.max(currentIdx - 1, 0);
+                track.scrollTo({ left: targetIdx * itemW, behavior: 'smooth' });
+                setTimeout(update, 350);
+            }
+
+            prev.addEventListener('click', function() { scrollBy(-1); });
+            next.addEventListener('click', function() { scrollBy(1); });
+            track.addEventListener('scroll', update);
+            window.addEventListener('resize', function() {
+                buildDots();
+                update();
+            });
+            buildDots();
+            update();
+        })();
+    </script>
+
+</body>
+</html>

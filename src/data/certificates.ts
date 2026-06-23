@@ -10,50 +10,50 @@ export interface CertificateItem {
 export const certificates: CertificateItem[] = [
   {
     id: "cert-01",
-    title: "[Tên chứng nhận chuyên khoa Cơ Xương Khớp]",
-    issuer: "[Đơn vị cấp chứng nhận 01]",
-    year: "[Năm cấp 01]",
+    title: "Chứng chỉ Đào tạo TMS",
+    issuer: "Đại học Y Dược TP. HCM",
+    year: "520 tiết • 11/2025",
     image: "/images/certificates/certificate-01.jpg",
-    alt: "Chứng nhận chuyên khoa Cơ Xương Khớp"
+    alt: "Chứng chỉ đào tạo TMS - Đại học Y Dược TP. HCM"
   },
   {
     id: "cert-02",
-    title: "[Tên chứng nhận Đào tạo liên tục chuyên ngành]",
-    issuer: "[Đơn vị cấp chứng nhận 02]",
-    year: "[Năm cấp 02]",
+    title: "Chứng nhận Gây tê Hoa Kỳ",
+    issuer: "University of Minnesota",
+    year: "Fellowship • 03/2026",
     image: "/images/certificates/certificate-02.jpg",
-    alt: "Chứng nhận đào tạo liên tục chuyên ngành Cơ Xương Khớp"
+    alt: "Chứng nhận Gây tê Hoa Kỳ - University of Minnesota"
   },
   {
     id: "cert-03",
-    title: "[Tên chứng chỉ Kỹ thuật can thiệp khớp]",
-    issuer: "[Đơn vị cấp chứng nhận 03]",
-    year: "[Năm cấp 03]",
+    title: "Hội nghị Đau Quốc tế",
+    issuer: "Bangkok, Thái Lan",
+    year: "Chứng nhận 2024",
     image: "/images/certificates/certificate-03.jpg",
-    alt: "Chứng chỉ kỹ thuật can thiệp khớp ít xâm lấn"
+    alt: "Chứng nhận tham gia Hội nghị Đau Quốc tế tại Thái Lan"
   },
   {
     id: "cert-04",
-    title: "[Tên chứng chỉ Siêu âm khớp lâm sàng]",
-    issuer: "[Đơn vị cấp chứng nhận 04]",
-    year: "[Năm cấp 04]",
+    title: "PTTK Việt Nam lần thứ 24",
+    issuer: "Hội nghị Phẫu thuật Thần kinh",
+    year: "Chứng nhận tham gia",
     image: "/images/certificates/certificate-04.jpg",
-    alt: "Chứng chỉ siêu âm hệ vận động và cơ xương khớp"
+    alt: "Chứng nhận tham gia Hội nghị Phẫu thuật Thần kinh VN lần 24"
   },
   {
     id: "cert-05",
-    title: "[Tên chứng chỉ Quản lý đau xương khớp toàn diện]",
-    issuer: "[Đơn vị cấp chứng nhận 05]",
-    year: "[Năm cấp 05]",
+    title: "PTTK Việt Nam lần thứ 23",
+    issuer: "Hội nghị Phẫu thuật Thần kinh",
+    year: "Chứng nhận tham gia",
     image: "/images/certificates/certificate-05.jpg",
-    alt: "Chứng chỉ hoàn thành khóa đào tạo quản lý đau toàn diện"
+    alt: "Chứng nhận tham gia Hội nghị Phẫu thuật Thần kinh VN lần 23"
   },
   {
     id: "cert-06",
-    title: "[Tên chứng nhận Nghiên cứu khoa học y khoa]",
-    issuer: "[Đơn vị cấp chứng nhận 06]",
-    year: "[Năm cấp 06]",
+    title: "PTTK Trẻ VN & Điều dưỡng TK Châu Á",
+    issuer: "Hội nghị quốc tế",
+    year: "Chứng nhận tham gia",
     image: "/images/certificates/certificate-06.jpg",
-    alt: "Chứng nhận báo cáo khoa học tại hội nghị chuyên ngành"
+    alt: "Chứng nhận tham gia PTTK Trẻ VN & Hội nghị Điều dưỡng Thần kinh Châu Á"
   }
 ];

@@ -1,7 +1,7 @@
 export interface MedicalEvent {
   id: string;
   title: string;
-  type: "Hội nghị" | "Diễn đàn" | "Hội thảo";
+  type: "Hội nghị" | "Diễn đàn" | "Hội thảo" | "Khóa đào tạo";
   date?: string;
   location?: string;
   summary: string;
@@ -15,11 +15,11 @@ export interface MedicalEvent {
 export const medicalEvents: MedicalEvent[] = [
   {
     id: "event-01",
-    title: "[Tên hội nghị thường niên Cơ Xương Khớp toàn quốc]",
+    title: "Hội nghị Phẫu thuật Thần kinh Việt Nam lần thứ 24",
     type: "Hội nghị",
-    date: "[Thời gian diễn ra 01]",
-    location: "[Địa điểm diễn ra 01]",
-    summary: "Tham gia trao đổi chuyên môn, thảo luận về các nghiên cứu lâm sàng mới nhất và cập nhật xu hướng điều trị bảo tồn các bệnh lý thoái hóa khớp gối giai đoạn sớm.",
+    date: "2024",
+    location: "Việt Nam",
+    summary: "Cập nhật kỹ thuật phẫu thuật thần kinh tiên tiến và xu hướng điều trị bảo tồn cột sống, khớp.",
     coverImage: "/images/events/event-01/cover.jpg",
     images: [
       { src: "/images/events/event-01/img-1.jpg", alt: "Bác sĩ tham gia báo cáo tại hội trường lớn" },
@@ -29,25 +29,25 @@ export const medicalEvents: MedicalEvent[] = [
   },
   {
     id: "event-02",
-    title: "[Tên diễn đàn Y khoa Quốc tế về Điều trị Cơ Xương Khớp]",
-    type: "Diễn đàn",
-    date: "[Thời gian diễn ra 02]",
-    location: "[Địa điểm diễn ra 02]",
-    summary: "Trao đổi kinh nghiệm cùng các chuyên gia quốc tế về kỹ thuật can thiệp khớp ít xâm lấn và quản lý đau cột sống cho người bệnh trung và cao tuổi.",
+    title: "Hội nghị Đau Quốc tế 2024",
+    type: "Hội nghị",
+    date: "2024",
+    location: "Bangkok, Thái Lan",
+    summary: "Trao đổi kinh nghiệm quốc tế về can thiệp khớp ít xâm lấn và quản lý đau mạn tính.",
     coverImage: "/images/events/event-02/cover.jpg",
     images: [
-      { src: "/images/events/event-02/img-1.jpg", alt: "Phát biểu ý kiến tại diễn đàn trao đổi chuyên môn" },
-      { src: "/images/events/event-02/img-2.jpg", alt: "Tham khảo các thiết bị y tế chẩn đoán hình ảnh thế hệ mới" },
-      { src: "/images/events/event-02/img-3.jpg", alt: "Buổi tọa đàm bàn tròn chuyên đề đau khớp gối" }
+      { src: "/images/events/event-02/img-1.jpg", alt: "Chứng nhận tham gia Hội nghị Đau Quốc tế" },
+      { src: "/images/events/event-02/img-2.jpg", alt: "Chứng nhận tham gia Hội nghị PTTK Việt Nam" },
+      { src: "/images/events/event-02/img-3.jpg", alt: "Chụp ảnh lưu niệm tại hội nghị" }
     ]
   },
   {
     id: "event-03",
-    title: "[Tên hội thảo Cập nhật điều trị loãng xương lâm sàng]",
-    type: "Hội thảo",
-    date: "[Thời gian diễn ra 03]",
-    location: "[Địa điểm diễn ra 03]",
-    summary: "Cập nhật các phác đồ y khoa hiện đại trong phòng ngừa và điều trị loãng xương, hạn chế rủi ro xẹp lún cột sống ở người lớn tuổi.",
+    title: "The 4th Evolution of Pulsed Radiofrequency Symposium",
+    type: "Hội nghị",
+    date: "2024",
+    location: "Hà Lan - Pháp",
+    summary: "Cập nhật kỹ thuật PRF thế hệ mới trong can thiệp giảm đau từ các chuyên gia hàng đầu châu Âu.",
     coverImage: "/images/events/event-03/cover.jpg",
     images: [
       { src: "/images/events/event-03/img-1.jpg", alt: "Trình bày bài chia sẻ thực hành lâm sàng tại bệnh viện" },
@@ -57,30 +57,30 @@ export const medicalEvents: MedicalEvent[] = [
   },
   {
     id: "event-04",
-    title: "[Tên hội nghị Y học thể thao & Phục hồi vận động]",
-    type: "Hội nghị",
-    date: "[Thời gian diễn ra 04]",
-    location: "[Địa điểm diễn ra 04]",
-    summary: "Nghiên cứu ứng dụng các phương pháp phục hồi chức năng vận động chủ động kết hợp với điều trị nội khoa cho bệnh nhân bị tổn thương cơ và khớp dây chằng.",
+    title: "Global Online Pain Fellowship – Đại học Minnesota",
+    type: "Khóa đào tạo",
+    date: "2025–2026",
+    location: "Hoa Kỳ (Đào tạo từ xa)",
+    summary: "Chương trình đào tạo chuyên sâu về quản lý đau toàn diện – Đại học Minnesota, Hoa Kỳ.",
     coverImage: "/images/events/event-04/cover.jpg",
     images: [
-      { src: "/images/events/event-04/img-1.jpg", alt: "Tham gia thảo luận về chấn thương thể thao" },
-      { src: "/images/events/event-04/img-2.jpg", alt: "Trao đổi chuyên sâu cùng chuyên gia phục hồi chức năng" },
-      { src: "/images/events/event-04/img-3.jpg", alt: "Quan sát các bài tập phục hồi chức năng chuẩn y khoa" }
+      { src: "/images/events/event-04/img-1.jpg", alt: "Chứng nhận Hội nghị Đau Quốc tế" },
+      { src: "/images/events/event-04/img-2.jpg", alt: "Chứng nhận Hội nghị PTTK Việt Nam lần thứ 24" },
+      { src: "/images/events/event-04/img-3.jpg", alt: "Chứng nhận Hội nghị PTTK Trẻ VN & Điều dưỡng TK Châu Á" }
     ]
   },
   {
     id: "event-05",
-    title: "[Tên hội thảo Đào tạo can thiệp giảm đau cột sống]",
-    type: "Hội thảo",
-    date: "[Thời gian diễn ra 05]",
-    location: "[Địa điểm diễn ra 05]",
-    summary: "Đào tạo thực hành kỹ năng chọc hút, tiêm khớp dưới hướng dẫn của siêu âm để tăng cường hiệu quả giảm đau cột sống và các khớp lớn.",
+    title: "Hội nghị Phẫu thuật Thần kinh Việt Nam lần thứ 23",
+    type: "Hội nghị",
+    date: "2023",
+    location: "Việt Nam",
+    summary: "Cập nhật tiến bộ chẩn đoán và điều trị bệnh lý cột sống, thần kinh ngoại biên.",
     coverImage: "/images/events/event-05/cover.jpg",
     images: [
-      { src: "/images/events/event-05/img-1.jpg", alt: "Thực hành lâm sàng sử dụng máy siêu âm khớp" },
-      { src: "/images/events/event-05/img-2.jpg", alt: "Lớp học thực hành kỹ thuật tiêm giảm đau cột sống" },
-      { src: "/images/events/event-05/img-3.jpg", alt: "Chụp ảnh lưu niệm nhận chứng chỉ hoàn thành khóa đào tạo" }
+      { src: "/images/events/event-05/img-1.jpg", alt: "Chứng nhận tham gia Hội nghị Đau Quốc tế" },
+      { src: "/images/events/event-05/img-2.jpg", alt: "Chứng nhận tham gia Hội nghị PTTK Việt Nam" },
+      { src: "/images/events/event-05/img-3.jpg", alt: "Chứng nhận tham gia Hội nghị PTTK Trẻ VN" }
     ]
   }
 ];

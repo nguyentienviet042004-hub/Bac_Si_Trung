@@ -14,11 +14,11 @@ export function StoryProgressNav({ activeSection }: StoryProgressNavProps) {
   const sections: SectionInfo[] = [
     { id: "home", num: "01", name: "Giới thiệu" },
     { id: "doctor-profile", num: "02", name: "Thông tin bác sĩ" },
-    { id: "career-story", num: "03", name: "Hành trình nghề nghiệp" },
-    { id: "certificates", num: "04", name: "Chứng nhận chuyên môn" },
-    { id: "events", num: "05", name: "Hoạt động chuyên ngành" },
-    { id: "pain-points", num: "06", name: "Vấn đề khớp thường gặp" },
-    { id: "philosophy", num: "07", name: "Triết lý điều trị" },
+    { id: "certificates", num: "03", name: "Chứng nhận chuyên môn" },
+    { id: "pain-points", num: "04", name: "Vấn đề khớp thường gặp" },
+    { id: "philosophy", num: "05", name: "Triết lý điều trị" },
+    { id: "events", num: "06", name: "Hoạt động chuyên ngành" },
+    { id: "gallery", num: "07", name: "Hình ảnh hoạt động" },
     { id: "journey", num: "08", name: "Hành trình thăm khám" },
     { id: "knowledge", num: "09", name: "Góc kiến thức" },
     { id: "booking", num: "10", name: "Đặt lịch khám" }

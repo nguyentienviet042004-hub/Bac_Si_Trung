@@ -6,9 +6,9 @@ import { Footer } from "../components/Footer";
 // 10 Section components
 import { HeroSection } from "../components/HeroSection";
 import { DoctorProfileSection } from "../components/DoctorProfileSection";
-import { CareerStorySection } from "../components/CareerStorySection";
 import { CertificateGallery } from "../components/CertificateGallery";
 import { MedicalEventsSection } from "../components/MedicalEventsSection";
+import { GallerySection } from "../components/GallerySection";
 import { PainPointsSection } from "../components/PainPointsSection";
 import { PhilosophySection } from "../components/PhilosophySection";
 import { PatientJourney } from "../components/PatientJourney";
@@ -22,13 +22,13 @@ import { useSoftSectionSnap } from "../hooks/useSoftSectionSnap";
 export function LandingPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Exact 10 section IDs in order
+  // Section IDs in order
   const sectionIds = [
     "home",
     "doctor-profile",
-    "career-story",
     "certificates",
     "events",
+    "gallery",
     "pain-points",
     "philosophy",
     "journey",
@@ -68,11 +68,11 @@ export function LandingPage() {
           <div className="lg:col-span-12 flex flex-col gap-0 border-r border-border/10">
             <HeroSection />
             <DoctorProfileSection />
-            <CareerStorySection />
             <CertificateGallery />
-            <MedicalEventsSection />
             <PainPointsSection />
             <PhilosophySection />
+            <MedicalEventsSection />
+            <GallerySection />
             <PatientJourney />
             <KnowledgeSection />
             <BookingSection />

@@ -12,32 +12,32 @@ export function PainPointsSection() {
     {
       num: "01",
       title: "Đau khớp gối",
-      desc: "Những cơn đau âm ỉ tăng lên khi lên xuống cầu thang, xuất hiện tiếng lục khục khi co duỗi, gây cản trở các hoạt động đi lại hàng ngày."
+      desc: "Đau âm ỉ khi lên xuống cầu thang, tiếng lục khục khi co duỗi, cản trở đi lại hàng ngày."
     },
     {
       num: "02",
       title: "Đau vai gáy",
-      desc: "Cảm giác đau mỏi ê ẩm vùng cổ vai, đôi khi lan xuống bả vai, gây tê bì cánh tay và hạn chế tầm vận động quay đầu khi làm việc."
+      desc: "Đau mỏi ê ẩm vùng cổ vai, lan xuống bả vai, tê bì cánh tay, hạn chế quay đầu."
     },
     {
       num: "03",
       title: "Đau cột sống",
-      desc: "Đau mỏi thắt lưng sau khi ngồi hoặc đứng lâu, đau nhói khi cúi người hoặc mang vác vật nặng, làm giảm đáng kể hiệu suất lao động."
+      desc: "Đau mỏi thắt lưng khi ngồi/đứng lâu, nhói khi cúi hoặc mang vác, giảm hiệu suất lao động."
     },
     {
       num: "04",
       title: "Thoát vị đĩa đệm",
-      desc: "Nhân nhầy đĩa đệm lệch khỏi vị trí chèn ép rễ thần kinh, gây ra các cơn đau buốt lan dọc xuống mông, đùi hoặc chân kèm cảm giác tê râm ran."
+      desc: "Đĩa đệm lệch chèn ép rễ thần kinh, gây đau buốt lan xuống mông, đùi, chân kèm tê râm ran."
     },
     {
       num: "05",
       title: "Thoái hóa khớp",
-      desc: "Sự bào mòn sụn khớp tự nhiên theo thời gian, gây viêm sưng khớp định kỳ, làm mất đi sự trơn tru linh hoạt trong các cử động cơ bản."
+      desc: "Bào mòn sụn khớp theo thời gian, viêm sưng định kỳ, mất sự trơn tru linh hoạt khi cử động."
     },
     {
       num: "06",
       title: "Hạn chế vận động",
-      desc: "Cơ thể giảm dần khả năng linh hoạt vật lý, người bệnh bắt đầu e ngại di chuyển, gây suy giảm cơ bắp và ảnh hưởng gián tiếp đến tinh thần."
+      desc: "Giảm linh hoạt vận động, e ngại di chuyển, suy giảm cơ bắp và ảnh hưởng đến tinh thần."
     }
   ];
 

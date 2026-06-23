@@ -14,25 +14,25 @@ export function PhilosophySection() {
     {
       num: "01",
       title: "Điều trị đúng nguyên nhân",
-      desc: "Không chỉ dừng lại ở việc làm dịu cơn đau tức thời bằng thuốc giảm đau. Bác sĩ tập trung tìm kiếm nguồn gốc thực thể của bệnh lý thông qua chẩn đoán lâm sàng và hình ảnh chính xác để chữa trị từ căn nguyên.",
+      desc: "Tìm đúng căn nguyên bệnh lý qua chẩn đoán lâm sàng và hình ảnh chính xác, không chỉ làm dịu cơn đau tạm thời.",
       icon: Target
     },
     {
       num: "02",
       title: "Ưu tiên bảo tồn khi phù hợp",
-      desc: "Luôn cân nhắc tối đa các phương pháp điều trị bảo tồn không phẫu thuật như tiêm khớp giảm đau, dùng thuốc nội khoa thế hệ mới kết hợp tập luyện trị liệu trước khi có các chỉ định can thiệp ngoại khoa sâu hơn.",
+      desc: "Ưu tiên phương pháp bảo tồn không phẫu thuật: tiêm khớp, nội khoa kết hợp trị liệu vận động trước khi can thiệp sâu hơn.",
       icon: ShieldCheck
     },
     {
       num: "03",
       title: "Cá nhân hóa theo từng người bệnh",
-      desc: "Mỗi người bệnh có một độ tuổi, đặc thù công việc và thể trạng khớp khác nhau. Phác đồ điều trị được thiết kế riêng biệt để tương thích tối đa với điều kiện sinh hoạt và mục tiêu vận động cá nhân của người bệnh.",
+      desc: "Thiết kế phác đồ riêng biệt theo độ tuổi, thể trạng và mục tiêu vận động của từng người bệnh.",
       icon: Users
     },
     {
       num: "04",
       title: "Theo dõi và phục hồi lâu dài",
-      desc: "Quá trình chăm sóc không kết thúc khi cơn đau thuyên giảm. Bác sĩ đồng hành cùng người bệnh thiết lập các bài tập phục hồi chức năng chủ động, theo dõi sát sao tiến độ để duy trì sức mạnh cơ xương khớp bền vững.",
+      desc: "Đồng hành dài hạn: thiết lập bài tập phục hồi chức năng chủ động, theo dõi tiến độ để duy trì sức mạnh cơ xương khớp.",
       icon: Activity
     }
   ];
